@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Jamaica Assistance - Strategic Playbook</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Base styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* gray-100 */
+            color: #111827; /* gray-900 */
+        }
+
+        /* Status Chips */
+        .status-chip {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        .status-severe {
+            background-color: #fee2e2; /* red-100 */
+            color: #b91c1c; /* red-700 */
+        }
+        .status-high {
+            background-color: #ffedd5; /* orange-100 */
+            color: #c2410c; /* orange-700 */
+        }
+        .status-medium {
+            background-color: #fef3c7; /* yellow-100 */
+            color: #a16207; /* yellow-700 */
+        }
+        .status-tbd {
+            background-color: #e5e7eb; /* gray-200 */
+            color: #4b5563; /* gray-600 */
+        }
+        
+        /* New styles for mobile matrix toggle */
+        .matrix-toggle-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid #d1d5db; /* gray-300 */
+            background-color: #ffffff; /* white */
+            color: #374151; /* gray-700 */
+        }
+        .matrix-toggle-btn.active {
+            background-color: #2563eb; /* blue-600 */
+            color: #ffffff; /* white */
+            border-color: #2563eb; /* blue-600 */
+        }
+
+        /* Partner Tab Button Styles */
+        .partner-tab-btn {
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            transition: all 0.2s ease-in-out;
+            color: #4b5563; /* gray-600 */
+            background-color: #e5e7eb; /* gray-200 */
+        }
+        .partner-tab-btn.active {
+            color: #ffffff; /* white */
+            background-color: #2563eb; /* blue-600 */
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2), 0 2px 4px -2px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Insight Tags for Matrix Cells */
+        .insight-tag {
+            display: inline-block;
+            margin-top: 0.5rem;
+            margin-right: 0.25rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .insight-tag-partner {
+            background-color: #dbeafe; /* blue-100 */
+            color: #1d4ed8; /* blue-700 */
+        }
+        .insight-tag-funder {
+            background-color: #d1fae5; /* green-100 */
+            color: #065f46; /* green-700 */
+        }
+        .insight-tag-parish {
+            background-color: #fee2e2; /* red-100 */
+            color: #991b1b; /* red-700 */
+        }
+
+        /* Base Cell Styling (Action & Partner) */
+        .action-cell, .partner-cell, .impact-card {
+            background-color: #ffffff; /* white */
+            padding: 1rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-lg */
+            border: 1px solid #e5e7eb; /* border-gray-200 */
+            transition: all 0.2s ease-in-out;
+        }
+        .action-cell, .partner-cell, .impact-card {
+             cursor: pointer;
+        }
+
+        .action-cell:hover, .partner-cell:hover, .impact-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); /* shadow-xl */
+        }
+        
+        /* Specific styling for partner-cell content */
+        .partner-cell {
+            padding: 1.25rem; /* p-5 */
+        }
+
+        /* Mobile accordion content styling */
+        .mobile-matrix-content {
+            display: none; /* Hidden by default */
+        }
+        .mobile-matrix-content.open {
+            display: block;
+        }
+        .mobile-matrix-trigger .accordion-icon {
+            transition: transform 0.2s ease-in-out;
+        }
+        .mobile-matrix-trigger.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Strategic Ask Box */
+        .strategic-ask {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #dbeafe; /* blue-100 */
+            background-color: #eff6ff; /* blue-50 */
+            color: #1e40af; /* blue-800 */
+        }
+
+        /* Mobile-adaptive modal positioning */
+        #modal {
+            align-items: flex-start; /* Default top align for mobile */
+            padding-top: 2.5rem; /* 40px */
+        }
+        @media (min-width: 640px) { /* sm breakpoint */
+             #modal {
+                align-items: center; /* Center align for desktop */
+                padding-top: 1rem;
+             }
+        }
+        
+        /* Inline SVG Icon Styling */
+        .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            stroke-width: 2;
+        }
+        .icon-lg {
+             width: 2rem;
+            height: 2rem;
+        }
+        .icon-sm {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Title -->
+                <div class="flex-shrink-0 flex items-center">
+                    <!-- Shield-Alert Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 sm:h-8 sm:w-8 text-blue-600">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path>
+                    </svg>
+                    <span class="font-bold text-base sm:text-xl ml-2 text-gray-800">Operation Jamaica Assistance</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#section-1" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-700 hover:border-gray-400 hover:text-gray-900">Situation</a>
+                    <a href="#section-2" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-700 hover:border-gray-400 hover:text-gray-900">Sector Matrix</a>
+                    <a href="#section-3" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-700 hover:border-gray-400 hover:text-gray-900">Partner Map</a>
+                    <a href="#section-4" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-700 hover:border-gray-400 hover:text-gray-900">Action Tracks</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center">
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-button" class="sm:hidden p-2 rounded-md text-gray-500 hover:bg-gray-100">
+                        <!-- Menu Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                            <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="sm:hidden hidden border-t border-gray-200">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#section-1" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300">Situation</a>
+                <a href="#section-2" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300">Sector Matrix</a>
+                <a href="#section-3" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300">Partner Map</a>
+                <a href="#section-4" class="block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300">Action Tracks</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- SECTION 1: Situation Snapshot -->
+        <section id="section-1" class="mb-12 scroll-mt-20">
+            <h2 class="text-3xl font-bold mb-2">Situation Snapshot</h2>
+            <p class="text-lg text-gray-600 mb-4">Hurricane Melissa: Catastrophic Category 5 impact on Western Jamaica.</p>
+            
+            <!-- Strategic Focus Box -->
+            <div class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-xl mb-6 shadow-md">
+                <h4 class="font-bold text-lg mb-1">Strategic Focus: Southwest & Western Parishes</h4>
+                <p class="text-sm">The southwest and western parishes of Jamaica — including St. Elizabeth, Westmoreland, Clarendon, Manchester, and Trelawny — sustained the heaviest damage due to Hurricane Melissa’s Category 5 landfall. This dashboard emphasizes these areas, the nation's "breadbasket," for immediate and strategic recovery support.</p>
+            </div>
+
+            <!-- Storm Impact Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="impact-card p-4" data-impact="winds">
+                    <div class="flex items-center">
+                        <!-- Wind Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-lg text-blue-500 flex-shrink-0">
+                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                        </svg>
+                        <div class="ml-3 min-w-0">
+                            <p class="text-sm text-gray-500">Max Winds</p>
+                            <p class="text-lg sm:text-xl font-bold">185 mph</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-card p-4" data-impact="displaced">
+                    <div class="flex items-center">
+                        <!-- Users Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-lg text-blue-500 flex-shrink-0">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline>
+                        </svg>
+                        <div class="ml-3 min-w-0">
+                            <p class="text-sm text-gray-500">Displaced</p>
+                            <p class="text-lg sm:text-xl font-bold">30,000+</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-card p-4" data-impact="hospitals">
+                    <div class="flex items-center">
+                        <!-- Hospital Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-lg text-red-500 flex-shrink-0">
+                            <path d="M18 10a6 6 0 0 0-12 0v8h12v-8Z"></path><path d="M12 22V10"></path><path d="M12 8a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2v0a2 2 0 0 0 2-2v0a2 2 0 0 0-2-2Z"></path><path d="M6 10V8a6 6 0 0 1 12 0v2"></path>
+                        </svg>
+                        <div class="ml-3 min-w-0">
+                            <p class="text-sm text-gray-500">Hospitals</p>
+                            <p class="text-lg sm:text-xl font-bold">4 Damaged</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-card p-4" data-impact="agriculture">
+                    <div class="flex items-center">
+                        <!-- Sprout Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-lg text-green-500 flex-shrink-0">
+                            <path d="M7 20h10"></path><path d="M10 20c0-3.3 1-6.5 3-8.5C14.5 10 16 8 16 5s-2-4-4-4-4 1-4 4 1.5 5 3 6.5c2 2 3 5.2 3 8.5z"></path><path d="M12 20v-8"></path>
+                        </svg>
+                        <div class="ml-3 min-w-0">
+                            <p class="text-sm text-gray-500">Status</p>
+                            <p class="text-lg sm:text-xl font-bold">Breadbasket Lost</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Readiness Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white p-4 rounded-xl shadow-lg border border-green-200">
+                    <p class="text-sm text-gray-500">CCRIF Payout (Confirmed)</p>
+                    <p class="text-lg sm:text-2xl font-bold text-green-600">$70.8M <span class="text-base font-medium text-gray-500">USD</span></p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-lg border border-green-200">
+                    <p class="text-sm text-gray-500">World Bank CAT Bond (Likely)</p>
+                    <p class="text-lg sm:text-2xl font-bold text-green-600">$150M <span class="text-base font-medium text-gray-500">USD</span></p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-lg border border-green-200">
+                    <p class="text-sm text-gray-500">IDB Contingent Credit</p>
+                    <p class="text-lg sm:text-2xl font-bold text-green-600">$400M <span class="text-base font-medium text-gray-500">USD</span></p>
+                </div>
+            </div>
+
+            <!-- Parish Chips -->
+            <div class="mb-4">
+                <p class="text-lg font-semibold mb-3">Affected Parishes:</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="status-chip status-severe">St. Elizabeth</span>
+                    <span class="status-chip status-severe">Westmoreland</span>
+                    <span class="status-chip status-high">Manchester</span>
+                    <span class="status-chip status-high">Clarendon</span>
+                    <span class="status-chip status-high">Trelawny</span>
+                </div>
+            </div>
+
+            <!-- Damage Overview Matrix -->
+            <!-- 1. Desktop View: Full Table -->
+            <div class="hidden md:block overflow-x-auto bg-white p-4 rounded-xl shadow-lg border border-gray-200">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Sector (LOE)</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">St. Elizabeth</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Westmoreland</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Manchester</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Clarendon</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Trelawny</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium">Health & WASH</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">High</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-medium">Moderate</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium">Energy & Grid</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium">Housing & Shelter</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">High</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">High</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium">Agriculture & Livelihoods</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-severe">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium">ICT/Cybersecurity</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-medium">Moderate</span></td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-chip status-high">Severe</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2. Mobile View: Interactive Accordion -->
+            <div class="block md:hidden bg-white p-4 rounded-xl shadow-lg border border-gray-200">
+                <!-- Toggle Buttons -->
+                <div class="flex gap-2 mb-4">
+                    <button id="matrix-toggle-parish" class="matrix-toggle-btn active flex-1">View by Parish</button>
+                    <button id="matrix-toggle-sector" class="matrix-toggle-btn flex-1">View by Sector</button>
+                </div>
+
+                <!-- Content: View by Parish -->
+                <div id="mobile-matrix-parish" class="space-y-3">
+                    <!-- JS will populate this -->
+                </div>
+
+                <!-- Content: View by Sector -->
+                <div id="mobile-matrix-sector" class="space-y-3 hidden">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Sector-Timeline Matrix -->
+        <section id="section-2" class="mb-12 scroll-mt-20">
+            <h2 class="text-3xl font-bold mb-2">Sector–Timeline Matrix</h2>
+            <p class="text-lg text-gray-600 mb-6">Click a cell for a detailed breakdown of needs and responses.</p>
+            
+            <!-- 1. Desktop View: Full Table -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-xl shadow-lg overflow-hidden">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Sector (LOE)</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Short-Term (0-90 Days)</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Medium-Term (3-24 Mo)</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Long-Term (2-10 Yr)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Health & WASH -->
+                        <tr>
+                            <td class="px-6 py-4 font-medium align-top">
+                                <!-- Heart-Pulse Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-red-500">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.7-1.5L13.5 14l.7-1.5H20.8"></path>
+                                </svg>Health & WASH
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Health & WASH" data-timeline="Short-Term">
+                                <span class="font-semibold">Triage & Disease Prevention</span><br>
+                                <span class="text-sm text-gray-500">Deploy EMT, restore power/water to hospitals, distribute hygiene kits.</span>
+                                <div><span class="insight-tag insight-tag-partner">PAHO</span><span class="insight-tag insight-tag-funder">IDB</span><span class="insight-tag insight-tag-parish">St. Elizabeth</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Health & WASH" data-timeline="Medium-Term">
+                                <span class="font-semibold">Flagship: "Black River 2.0"</span><br>
+                                <span class="text-sm text-gray-500">Construct new resilient "smart" hospital. Harden Sav-la-Mar & Cornwall.</span>
+                                <div><span class="insight-tag insight-tag-partner">Poland</span><span class="insight-tag insight-tag-funder">Afrexim</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Health & WASH" data-timeline="Long-Term">
+                                <span class="font-semibold">Resilient National Network</span><br>
+                                <span class="text-sm text-gray-500">Mandate CAT-5 microgrids & independent water for all Type A/B hospitals.</span>
+                                <div><span class="insight-tag insight-tag-partner">RMI</span><span class="insight-tag insight-tag-funder">World Bank</span></div>
+                            </td>
+                        </tr>
+                        <!-- Energy & Grid -->
+                        <tr>
+                            <td class="px-6 py-4 font-medium align-top">
+                                <!-- Zap Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-yellow-500">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                </svg>Energy & Grid
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Energy & Grid" data-timeline="Short-Term">
+                                <span class="font-semibold">Emergency Power</span><br>
+                                <span class="text-sm text-gray-500">Procure generators for critical sites. Fund JDF aerial assessment.</span>
+                                <div><span class="insight-tag insight-tag-partner">JPS</span><span class="insight-tag insight-tag-funder">IDB</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Energy & Grid" data-timeline="Medium-Term">
+                                <span class="font-semibold">Flagship: "JPS Western Rebuild"</span><br>
+                                <span class="text-sm text-gray-500">Procure new transformers, substations, & hardened backbone.</span>
+                                <div><span class="insight-tag insight-tag-partner">Poland</span><span class="insight-tag insight-tag-funder">Afrexim</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Energy & Grid" data-timeline="Long-Term">
+                                <span class="font-semibold">Resilient Microgrid Pivot</span><br>
+                                <span class="text-sm text-gray-500">Implement 2030 Energy Policy. Mandate CAT-5 solar+storage for critical infrastructure.</span>
+                                <div><span class="insight-tag insight-tag-partner">RMI</span><span class="insight-tag insight-tag-funder">World Bank</span></div>
+                            </td>
+                        </tr>
+                        <!-- Housing & Shelter -->
+                        <tr>
+                            <td class="px-6 py-4 font-medium align-top">
+                                <!-- Home Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-blue-500">
+                                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>Housing & Shelter
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Housing & Shelter" data-timeline="Short-Term">
+                                <span class="font-semibold">Immediate Shelter (Waiver)</span><br>
+                                <span class="text-sm text-gray-500">Mass distribution of tarps, tools, zinc, ply board. Establish diaspora logistics.</span>
+                                <div><span class="insight-tag insight-tag-partner">Diaspora/JCA</span><span class="insight-tag insight-tag-parish">Westmoreland</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Housing & Shelter" data-timeline="Medium-Term">
+                                <span class="font-semibold">Flagship: "Resilient Construction Corps"</span><br>
+                                <span class="text-sm text-gray-500">Train & license informal builders per 2017 Building Act.</span>
+                                <div><span class="insight-tag insight-tag-partner">Canada</span><span class="insight-tag insight-tag-funder">CCRIF</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Housing & Shelter" data-timeline="Long-Term">
+                                <span class="font-semibold">Policy & Managed Retreat</span><br>
+                                <span class="text-sm text-gray-500">Full enforcement of 2017 Building Code. Policy on coastal retreat.</span>
+                                <div><span class="insight-tag insight-tag-partner">NHT</span><span class="insight-tag insight-tag-funder">World Bank</span></div>
+                            </td>
+                        </tr>
+                        <!-- Agriculture & Livelihoods -->
+                        <tr>
+                            <td class="px-6 py-4 font-medium align-top">
+                                <!-- Sprout Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-green-500">
+                                    <path d="M7 20h10"></path><path d="M10 20c0-3.3 1-6.5 3-8.5C14.5 10 16 8 16 5s-2-4-4-4-4 1-4 4 1.5 5 3 6.5c2 2 3 5.2 3 8.5z"></path><path d="M12 20v-8"></path>
+                                </svg>Agriculture & Livelihoods
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Agriculture & Livelihoods" data-timeline="Short-Term">
+                                <span class="font-semibold">Emergency Inputs</span><br>
+                                <span class="text-sm text-gray-500">Distribute seeds, tools, feed. Generators for fishers' cold storage.</span>
+                                <div><span class="insight-tag insight-tag-partner">RADA</span><span class="insight-tag insight-tag-funder">IDB</span><span class="insight-tag insight-tag-parish">St. Elizabeth</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Agriculture & Livelihoods" data-timeline="Medium-Term">
+                                <span class="font-semibold">Resilient Agri-Tech</span><br>
+                                <span class="text-sm text-gray-500">Mass deployment of hurricane-resilient greenhouses & irrigation.</span>
+                                <div><span class="insight-tag insight-tag-partner">Poland</span><span class="insight-tag insight-tag-funder">CCRIF</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="Agriculture & Livelihoods" data-timeline="Long-Term">
+                                <span class="font-semibold">National Food Security</span><br>
+                                <span class="text-sm text-gray-500">Build resilient national cold chain. Livelihood diversification.</span>
+                                <div><span class="insight-tag insight-tag-funder">Afrexim</span></div>
+                            </td>
+                        </tr>
+                        <!-- ICT & Cybersecurity -->
+                        <tr>
+                            <td class="px-6 py-4 font-medium align-top">
+                                <!-- Shield Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-purple-500">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>ICT/Cybersecurity
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="ICT/Cybersecurity" data-timeline="Short-Term">
+                                <span class="font-semibold">Restore Connectivity</span><br>
+                                <span class="text-sm text-gray-500">Deploy satellite (Starlink) & mesh network devices (Bitchat model).</span>
+                                <div><span class="insight-tag insight-tag-partner">ODPEM</span><span class="insight-tag insight-tag-funder">IDB</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="ICT/Cybersecurity" data-timeline="Medium-Term">
+                                <span class="font-semibold">Harden the Backbone</span><br>
+                                <span class="text-sm text-gray-500">Harden cell towers. Build permanent, solar-powered community mesh nodes.</span>
+                                <div><span class="insight-tag insight-tag-partner">Canada</span></div>
+                            </td>
+                            <td class="px-6 py-4 align-top matrix-cell cursor-pointer hover:bg-gray-50" data-sector="ICT/Cybersecurity" data-timeline="Long-Term">
+                                <span class="font-semibold">Implement Nat'l Strategy</span><br>
+                                <span class="text-sm text-gray-500">Fully fund IDB cyber project. Build out National CIRT to protect new smart grid.</span>
+                                <div><span class="insight-tag insight-tag-partner">JaCIRT</span><span class="insight-tag insight-tag-funder">IDB</span></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2. Mobile View: Interactive Accordion -->
+            <div class="block md:hidden bg-white p-4 rounded-xl shadow-lg border border-gray-200">
+                <!-- Toggle Buttons -->
+                <div class="flex gap-2 mb-4">
+                    <button id="sector-timeline-toggle-sector" class="matrix-toggle-btn active flex-1">View by Sector (LOE)</button>
+                    <button id="sector-timeline-toggle-timeline" class="matrix-toggle-btn flex-1">View by Timeline</button>
+                </div>
+
+                <!-- Content: View by Sector -->
+                <div id="mobile-sector-timeline-sector" class="space-y-3">
+                    <!-- JS will populate this -->
+                </div>
+
+                <!-- Content: View by Timeline -->
+                <div id="mobile-sector-timeline-timeline" class="space-y-3 hidden">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Partner Alignment Map -->
+        <section id="section-3" class="mb-12 scroll-mt-20">
+            <h2 class="text-3xl font-bold mb-2">Partner Alignment Map</h2>
+            <p class="text-lg text-gray-600 mb-6">Prescriptive strategic alignment for key partners. Click a card for details.</p>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button class="partner-tab-btn active" data-tab="poland">🇵🇱 Poland</button>
+                <button class="partner-tab-btn" data-tab="canada">🇨🇦 Canada (Peel)</button>
+                <button class="partner-tab-btn" data-tab="dfis">🏦 DFIs</button>
+                <button class="partner-tab-btn" data-tab="diaspora">🌍 Diaspora</button>
+                <button class="partner-tab-btn" data-tab="multilaterals">🌐 Multilaterals</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="partner-tab-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Content for Poland -->
+                <div class="partner-tab-panel" data-tab-panel="poland">
+                    <div class="partner-cell" data-partner="poland-industrial">
+                        <h4 class="font-bold text-lg mb-2">Polish Industrial Champions</h4>
+                        <p class="text-sm text-gray-600 mb-3">Targets: TAURON, Hitachi Energy (Lodz), GE Vernova/Polimex Mostostal.</p>
+                        <p class="strategic-ask">Strategic Ask: Supply hardware & expertise for "JPS Western Rebuild" (transformers, substations, smart grid tech).</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel" data-tab-panel="poland">
+                    <div class="partner-cell" data-partner="poland-medical">
+                        <h4 class="font-bold text-lg mb-2">Polish Medical Tech</h4>
+                        <p class="text-sm text-gray-600 mb-3">Targets: Famed Żywiec, Egerton, INMED, ALVO Medical.</p>
+                        <p class="strategic-ask">Strategic Ask: Design, build, & equip the "Black River Hospital 2.0" as a state-of-the-art modular facility.</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel" data-tab-panel="poland">
+                    <div class="partner-cell" data-partner="poland-agri">
+                        <h4 class="font-bold text-lg mb-2">Polish Agri-Tech</h4>
+                        <p class="text-sm text-gray-600 mb-3">Targets: Greenhouse manufacturers & food processing firms.</p>
+                        <p class="strategic-ask">Strategic Ask: Procurement channel for mass deployment of hurricane-resilient greenhouses and irrigation systems.</p>
+                    </div>
+                </div>
+
+                <!-- Content for Canada -->
+                <div class="partner-tab-panel hidden" data-tab-panel="canada">
+                    <div class="partner-cell" data-partner="canada-bbot">
+                        <h4 class="font-bold text-lg mb-2">Brampton Board of Trade (BBOT)</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: Procurement Aggregator. Aligns with new "International Markets & Export MSC".</p>
+                        <p class="strategic-ask">Strategic Ask: Activate members to source and aggregate bulk building materials (ply board, zinc) for housing rebuild.</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="canada">
+                    <div class="partner-cell" data-partner="canada-mbot">
+                        <h4 class="font-bold text-lg mb-2">Mississauga Board of Trade (MBOT)</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: Technical Advisory. Leverages city's powerful ICT & Life Sciences sectors.</p>
+                        <p class="strategic-ask">Strategic Ask: Form pro-bono advisory councils for "Black River 2.0" digital systems & Nat'l Cybersecurity Strategy.</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="canada">
+                    <div class="partner-cell" data-partner="canada-biz">
+                        <h4 class="font-bold text-lg mb-2">Brampton/Mississauga Businesses</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: In-Kind & Logistics Support. Aligns with JCA-led diaspora efforts.</p>
+                        <p class="strategic-ask">Strategic Ask: Provide logistics (container shipping) & in-kind goods (tools, generators) per the Customs Waiver list.</p>
+                    </div>
+                </div>
+
+                <!-- Content for DFIs -->
+                <div class="partner-tab-panel hidden" data-tab-panel="dfis">
+                    <div class="partner-cell" data-partner="dfi-afrexim">
+                        <h4 class="font-bold text-lg mb-2">Afreximbank</h4>
+                        <p class="text-sm text-gray-600 mb-3">Instrument: $1.5B CARICOM Facility. New member (July 2025).</p>
+                        <p class="strategic-ask">Strategic Play: Engage to create a "Resilient Infrastructure Facility" to *explore* financing for large-scale procurement (e.g., JPS Rebuild).</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="dfis">
+                    <div class="partner-cell" data-partner="dfi-idb">
+                        <h4 class="font-bold text-lg mb-2">Inter-American Dev. Bank (IDB)</h4>
+                        <p class="text-sm text-gray-600 mb-3">Instrument: $400M Contingent Credit Facility (activated) & $400M Cyber Project (JA-L1093).</p>
+                        <p class="strategic-ask">Strategic Play: Draw down CCF for short-term needs (EMT, WASH). Fully activate cyber project to fund National CIRT.</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="dfis">
+                    <div class="partner-cell" data-partner="dfi-worldbank">
+                        <h4 class="font-bold text-lg mb-2">World Bank / CCRIF</h4>
+                        <p class="text-sm text-gray-600 mb-3">Instrument: $150M CAT Bond (likely) & $70.8M CCRIF Payout (confirmed).</p>
+                        <p class="strategic-ask">Strategic Play: Earmark this liquid sovereign cash to fund "soft" infrastructure: the "Nat'l Resilient Construction Corps" & Agri-Tech deployment.</p>
+                    </div>
+                </div>
+
+                <!-- Content for Diaspora -->
+                <div class="partner-tab-panel hidden" data-tab-panel="diaspora">
+                    <div class="partner-cell" data-partner="diaspora-jca">
+                        <h4 class="font-bold text-lg mb-2">Jamaican Canadian Assc. (JCA)</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: Central Coordinating Body for Canadian diaspora relief.</p>
+                        <p class="strategic-ask">Strategic Ask: Federate all diaspora fundraising. Fill container ships *only* with items on the 30-day Customs Waiver list (tarps, tools, generators).</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="diaspora">
+                    <div class="partner-cell" data-partner="diaspora-usuk">
+                        <h4 class="font-bold text-lg mb-2">Diaspora (US & UK)</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: Coordinated relief & fundraising.</p>
+                        <p class="strategic-ask">Strategic Ask: Channel all funds through official `supportjamaica.gov.jm` portal to avoid fraud. Coordinate in-kind donations with JCA/Consulates.</p>
+                    </div>
+                </div>
+
+                <!-- Content for Multilaterals -->
+                <div class="partner-tab-panel hidden" data-tab-panel="multilaterals">
+                    <div class="partner-cell" data-partner="multi-paho">
+                        <h4 class="font-bold text-lg mb-2">PAHO / WHO</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: Lead Technical Partner, Health.</p>
+                        <p class="strategic-ask">Strategic Ask: Lead WASH assessment. Support deployment of Type 2 EMT. Provide technical specs for hospital repair & disease prevention.</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="multilaterals">
+                    <div class="partner-cell" data-partner="multi-wfp">
+                        <h4 class="font-bold text-lg mb-2">World Food Programme (WFP)</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: Emergency Food Distribution.</p>
+                        <p class="strategic-ask">Strategic Ask: Manage logistics for emergency food distribution (e.g., 6,000+ food kits) to marooned communities.</p>
+                    </div>
+                </div>
+                <div class="partner-tab-panel hidden" data-tab-panel="multilaterals">
+                    <div class="partner-cell" data-partner="multi-undp">
+                        <h4 class="font-bold text-lg mb-2">UNDP / ODPEM</h4>
+                        <p class="text-sm text-gray-600 mb-3">Role: National Coordination & Damage Assessment.</p>
+                        <p class="strategic-ask">Strategic Ask: ODPEM to act as lead coordinating agency. UNDP to support Post-Didsaster Needs Assessment (PDNA).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Action Tracks Matrix -->
+        <section id="section-4" class="mb-12 scroll-mt-20">
+            <h2 class="text-3xl font-bold mb-2">Action Tracks Matrix</h2>
+            <p class="text-lg text-gray-600 mb-6">Flagship projects and strategic recommendations for leadership.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Headers -->
+                <div class="hidden md:block px-4 py-2 font-bold text-lg">Short-Term (0-90 Days)</div>
+                <div class="hidden md:block px-4 py-2 font-bold text-lg">Medium-Term (3-24 Mo)</div>
+                <div class="hidden md:block px-4 py-2 font-bold text-lg">Long-Term (2-10 Yr)</div>
+
+                <!-- Row 1: Health & WASH -->
+                <div class="md:hidden col-span-1 md:col-span-3 px-4 py-2 font-bold text-lg text-red-600 border-t md:border-t-0 pt-6 md:pt-2">Health & WASH</div>
+                <div class="action-cell" data-track="Health & WASH" data-timeline="Short-Term">
+                    <h5 class="font-bold">Deploy EMT Field Hospital</h5>
+                    <p class="text-sm text-gray-600">Establish Type 2 EMT in Black River. Restore power/water to other damaged hospitals.</p>
+                </div>
+                <div class="action-cell" data-track="Health & WASH" data-timeline="Medium-Term">
+                    <h5 class="font-bold">Flagship: "Black River 2.0"</h5>
+                    <p class="text-sm text-gray-600">Construct new CAT-5 resilient "smart" hospital. Harden Sav-la-Mar & Cornwall.</p>
+                </div>
+                <div class="action-cell" data-track="Health & WASH" data-timeline="Long-Term">
+                    <h5 class="font-bold">Mandate Resilient Network</h5>
+                    <p class="text-sm text-gray-600">Mandate CAT-5 microgrids & independent water for all Type A/B hospitals.</p>
+
+                </div>
+
+                <!-- Row 2: Energy & Grid -->
+                <div class="md:hidden col-span-1 md:col-span-3 px-4 py-2 font-bold text-lg text-yellow-600 border-t md:border-t-0 pt-6 md:pt-2">Energy & Grid</div>
+                <div class="action-cell" data-track="Energy & Grid" data-timeline="Short-Term">
+                    <h5 class="font-bold">Emergency Power & Assessment</h5>
+                    <p class="text-sm text-gray-600">Deploy generators to critical sites. Fund JDF aerial assessment of transmission backbone.</p>
+                </div>
+                <div class="action-cell" data-track="Energy & Grid" data-timeline="Medium-Term">
+                    <h5 class="font-bold">Flagship: "JPS Western Rebuild"</h5>
+                    <p class="text-sm text-gray-600">Procure new transformers, substations, & hardened backbone from partners.</p>
+                </div>
+                <div class="action-cell" data-track="Energy & Grid" data-timeline="Long-Term">
+                    <h5 class="font-bold">Pivot to Resilient Microgrids</h5>
+                    <p class="text-sm text-gray-600">Mandate CAT-5 solar+storage for critical infrastructure. Decentralize the grid.</p>
+                </div>
+
+                <!-- Row 3: Housing & Shelter -->
+                <div class="md:hidden col-span-1 md:col-span-3 px-4 py-2 font-bold text-lg text-blue-600 border-t md:border-t-0 pt-6 md:pt-2">Housing & Shelter</div>
+                <div class="action-cell" data-track="Housing & Shelter" data-timeline="Short-Term">
+                    <h5 class="font-bold">Mass Shelter Distribution</h5>
+                    <p class="text-sm text-gray-600">Distribute tarps, tools, zinc (per Customs Waiver). Centralize diaspora logistics via JCA.</p>
+                </div>
+                <div class="action-cell" data-track="Housing & Shelter" data-timeline="Medium-Term">
+                    <h5 class="font-bold">Flagship: "Resilient Construction Corps"</h5>
+                    <p class="text-sm text-gray-600">Fund & implement 2017 Building Act. Train, license, & register informal builders.</p>
+                </div>
+                <div class="action-cell" data-track="Housing & Shelter" data-timeline="Long-Term">
+                    <h5 class="font-bold">Enforce Code & Manage Retreat</h5>
+                    <p class="text-sm text-gray-600">Full enforcement of 2017 Nat'l Building Code. Enact policy on managed coastal retreat.</p>
+                </div>
+
+                <!-- Row 4: Agriculture & Livelihoods -->
+                <div class="md:hidden col-span-1 md:col-span-3 px-4 py-2 font-bold text-lg text-green-600 border-t md:border-t-0 pt-6 md:pt-2">Agriculture & Livelihoods</div>
+                <div class="action-cell" data-track="Agriculture & Livelihoods" data-timeline="Short-Term">
+                    <h5 class="font-bold">Emergency Inputs & Food</h5>
+                    <p class="text-sm text-gray-600">WFP food distribution. Distribute seeds, feed. Generators for fishers' cold storage.</p>
+                </div>
+                <div class="action-cell" data-track="Agriculture & Livelihoods" data-timeline="Medium-Term">
+                    <h5 class="font-bold">Deploy Resilient Agri-Tech</h5>
+                    <p class="text-sm text-gray-600">Mass procurement of hurricane-resilient greenhouses & irrigation systems.</p>
+                </div>
+                <div class="action-cell" data-track="Agriculture & Livelihoods" data-timeline="Long-Term">
+                    <h5 class="font-bold">Build National Food Security</h5>
+                    <p class="text-sm text-gray-600">Build resilient national cold chain. Shift to protected agri-tech model.</p>
+                </div>
+                
+                <!-- Row 5: ICT & Cybersecurity -->
+                <div class="md:hidden col-span-1 md:col-span-3 px-4 py-2 font-bold text-lg text-purple-600 border-t md:border-t-0 pt-6 md:pt-2">ICT & Cybersecurity</div>
+                <div class="action-cell" data-track="ICT/Cybersecurity" data-timeline="Short-Term">
+                    <h5 class="font-bold">Restore Basic Connectivity</h5>
+                    <p class="text-sm text-gray-600">Deploy satellite (Starlink) & mesh-network devices (Bitchat model) to ODPEM/Hospitals.</p>
+                </div>
+                <div class="action-cell" data-track="ICT/Cybersecurity" data-timeline="Medium-Term">
+                    <h5 class="font-bold">Harden the Comms Backbone</h5>
+                    <p class="text-sm text-gray-600">Rebuild/harden cell towers. Build permanent, solar-powered community mesh nodes.</p>
+                </div>
+                <div class="action-cell" data-track="ICT/Cybersecurity" data-timeline="Long-Term">
+                    <h5 class="font-bold">Implement Nat'l Cybersecurity Strategy</h5>
+                    <p class="text-sm text-gray-600">Fully fund IDB cyber project (JA-L1093). Build out Nat'l CIRT to protect new smart grid.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-sm text-gray-500">&copy; 2025 Operation Jamaica Assistance. A strategic playbook for coordination and planning for the recovery from Hurricane Melissa.</p>
+            <p class="text-xs text-gray-400 mt-2">Designed by BCEEN Cofounders: Ryan Elcock, Everton Dwight Campbell, and Daryl Romeo.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/50 z-[90] hidden transition-opacity duration-300 ease-in-out"></div>
+    <div id="modal" class="fixed inset-0 z-[100] flex justify-center p-4 hidden">
+        <div id="modal-content" class="w-full max-w-2xl bg-white rounded-xl shadow-2xl transition-all duration-300 ease-in-out transform scale-95 opacity-0">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-5 border-b border-gray-200">
+                <h3 id="modal-title" class="text-xl font-bold">Modal Title</h3>
+                <button id="modal-close-btn" class="text-gray-400 hover:text-gray-600">
+                    <!-- X Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                        <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div id="modal-body" class="p-6 max-h-[70vh] overflow-y-auto">
+                <!-- Content will be injected here -->
+            </div>
+            <!-- Modal Footer -->
+            <div class="flex justify-end items-center p-4 bg-gray-50 border-t border-gray-200 rounded-b-xl">
+                <button id="modal-close-btn-footer" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- Modal Logic ---
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalCloseBtnFooter = document.getElementById('modal-close-btn-footer');
+
+            const openModal = (title, bodyHtml) => {
+                modalTitle.innerText = title;
+                modalBody.innerHTML = bodyHtml;
+                modal.classList.remove('hidden');
+                modalBackdrop.classList.remove('hidden');
+                // Trigger transition
+                setTimeout(() => {
+                    modalBackdrop.classList.add('opacity-100');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                    modalContent.classList.remove('opacity-0');
+                    modalContent.classList.add('opacity-100');
+                }, 10);
+            };
+
+            const closeModal = () => {
+                modalContent.classList.remove('scale-100');
+                modalContent.classList.add('scale-95');
+                modalContent.classList.remove('opacity-100');
+                modalContent.classList.add('opacity-0');
+                modalBackdrop.classList.remove('opacity-100');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modalBackdrop.classList.add('hidden');
+                }, 300);
+            };
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', closeModal);
+            modalCloseBtnFooter.addEventListener('click', closeModal);
+
+            // --- Partner Tab Logic ---
+            const tabButtons = document.querySelectorAll('.partner-tab-btn');
+            const tabPanels = document.querySelectorAll('.partner-tab-panel');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Deactivate all
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+                    
+                    // Activate clicked
+                    button.classList.add('active');
+                    const tabName = button.dataset.tab;
+                    document.querySelectorAll(`.partner-tab-panel[data-tab-panel="${tabName}"]`).forEach(panel => {
+                        panel.classList.remove('hidden');
+                    });
+                });
+            });
+
+            // --- Reusable Accordion Click Handler ---
+            const addAccordionListeners = (containerSelector) => {
+                document.querySelectorAll(`${containerSelector} .mobile-matrix-trigger`).forEach(button => {
+                    // Prevent double-listening
+                    if (button.dataset.listenerAdded === 'true') return;
+                    button.dataset.listenerAdded = 'true';
+                    
+                    button.addEventListener('click', () => {
+                        const content = button.nextElementSibling;
+                        const icon = button.querySelector('.accordion-icon');
+                        
+                        // Toggle this one
+                        const isOpen = content.classList.toggle('open');
+                        button.classList.toggle('open', isOpen);
+                        
+                        // Update styles
+                        content.style.display = isOpen ? 'block' : 'none';
+                        if (icon) {
+                            icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+                        }
+                    });
+                });
+            };
+
+            // --- Mobile-Friendly Damage Matrix (Section 1) ---
+            const DAMAGE_MATRIX_DATA = {
+                "St. Elizabeth": {
+                    "Health & WASH": "CRITICAL",
+                    "Energy & Grid": "CRITICAL",
+                    "Housing & Shelter": "CRITICAL",
+                    "Agriculture & Livelihoods": "CRITICAL",
+                    "ICT/Cybersecurity": "Severe"
+                },
+                "Westmoreland": {
+                    "Health & WASH": "CRITICAL",
+                    "Energy & Grid": "CRITICAL",
+                    "Housing & Shelter": "CRITICAL",
+                    "Agriculture & Livelihoods": "CRITICAL",
+                    "ICT/Cybersecurity": "Severe"
+                },
+                "Manchester": {
+                    "Health & WASH": "High",
+                    "Energy & Grid": "Severe",
+                    "Housing & Shelter": "High",
+                    "Agriculture & Livelihoods": "CRITICAL",
+                    "ICT/Cybersecurity": "Severe"
+                },
+                "Clarendon": {
+                    "Health & WASH": "Moderate",
+                    "Energy & Grid": "Severe",
+                    "Housing & Shelter": "High",
+                    "Agriculture & Livelihoods": "CRITICAL",
+                    "ICT/Cybersecurity": "Moderate"
+                },
+                "Trelawny": {
+                    "Health & WASH": "High",
+                    "Energy & Grid": "Severe",
+                    "Housing & Shelter": "High",
+                    "Agriculture & Livelihoods": "CRITICAL",
+                    "ICT/Cybersecurity": "Severe"
+                }
+            };
+
+            const SECTORS = [
+                "Health & WASH",
+                "Energy & Grid",
+                "Housing & Shelter",
+                "Agriculture & Livelihoods",
+                "ICT/Cybersecurity"
+            ];
+            
+            const SECTOR_ICONS = {
+                "Health & WASH": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-red-500"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.7-1.5L13.5 14l.7-1.5H20.8"></path></svg>`,
+                "Energy & Grid": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-yellow-500"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+                "Housing & Shelter": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-blue-500"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`,
+                "Agriculture & Livelihoods": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-green-500"><path d="M7 20h10"></path><path d="M10 20c0-3.3 1-6.5 3-8.5C14.5 10 16 8 16 5s-2-4-4-4-4 1-4 4 1.5 5 3 6.5c2 2 3 5.2 3 8.5z"></path><path d="M12 20v-8"></path></svg>`,
+                "ICT/Cybersecurity": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block icon-sm mr-2 text-purple-500"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`
+            };
+
+            const PARISHES = [
+                "St. Elizabeth",
+                "Westmoreland",
+                "Manchester",
+                "Clarendon",
+                "Trelawny"
+            ];
+            
+            const ACCORDION_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm accordion-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+            function getStatusClass(status) {
+                if (!status) return 'status-tbd';
+                const s = status.toLowerCase();
+                if (s === 'critical') return 'status-severe';
+                if (s === 'severe') return 'status-high';
+                if (s === 'high') return 'status-high';
+                if (s === 'moderate') return 'status-medium';
+                return 'status-tbd';
+            }
+            
+            function buildMobileMatrix() {
+                const parishContainer = document.getElementById('mobile-matrix-parish');
+                const sectorContainer = document.getElementById('mobile-matrix-sector');
+
+                if (!parishContainer || !sectorContainer) return;
+
+                let parishHtml = '';
+                PARISHES.forEach(parish => {
+                    parishHtml += `<div class="border border-gray-200 rounded-lg">
+                        <button class="w-full p-4 text-left font-semibold flex justify-between items-center mobile-matrix-trigger">
+                            <span>${parish}</span>
+                            ${ACCORDION_ICON_SVG}
+                        </button>
+                        <div class="px-4 pb-4 border-t border-gray-200 mobile-matrix-content">
+                            <ul class="space-y-2 mt-3">`;
+                    SECTORS.forEach(sector => {
+                        const status = DAMAGE_MATRIX_DATA[parish][sector];
+                        parishHtml += `<li class="flex justify-between items-center">
+                            <span class="text-sm font-medium">${sector}</span>
+                            <span class="status-chip ${getStatusClass(status)}">${status}</span>
+                        </li>`;
+                    });
+                    parishHtml += `</ul></div></div>`;
+                });
+                parishContainer.innerHTML = parishHtml;
+
+                let sectorHtml = '';
+                SECTORS.forEach(sector => {
+                    sectorHtml += `<div class="border border-gray-200 rounded-lg">
+                        <button class="w-full p-4 text-left font-semibold flex justify-between items-center mobile-matrix-trigger">
+                            <span class="flex items-center">${SECTOR_ICONS[sector] || ''} ${sector}</span>
+                            ${ACCORDION_ICON_SVG}
+                        </button>
+                        <div class="px-4 pb-4 border-t border-gray-200 mobile-matrix-content">
+                            <ul class="space-y-2 mt-3">`;
+                    PARISHES.forEach(parish => {
+                        const status = DAMAGE_MATRIX_DATA[parish][sector];
+                        sectorHtml += `<li class="flex justify-between items-center">
+                            <span class="text-sm font-medium">${parish}</span>
+                            <span class="status-chip ${getStatusClass(status)}">${status}</span>
+                        </li>`;
+                    });
+                    sectorHtml += `</ul></div></div>`;
+                });
+                sectorContainer.innerHTML = sectorHtml;
+                
+                // Add event listeners for new accordion triggers (Section 1)
+                addAccordionListeners('#section-1 .block.md\\:hidden');
+            }
+
+            // Toggle logic for mobile matrix (Section 1)
+            const toggleParishBtn = document.getElementById('matrix-toggle-parish');
+            const toggleSectorBtn = document.getElementById('matrix-toggle-sector');
+            const parishView = document.getElementById('mobile-matrix-parish');
+            const sectorView = document.getElementById('mobile-matrix-sector');
+
+            if (toggleParishBtn && toggleSectorBtn && parishView && sectorView) {
+                toggleParishBtn.addEventListener('click', () => {
+                    parishView.classList.remove('hidden');
+                    sectorView.classList.add('hidden');
+                    toggleParishBtn.classList.add('active');
+                    toggleSectorBtn.classList.remove('active');
+                });
+                
+                toggleSectorBtn.addEventListener('click', () => {
+                    parishView.classList.add('hidden');
+                    sectorView.classList.remove('hidden');
+                    toggleParishBtn.classList.remove('active');
+                    toggleSectorBtn.classList.add('active');
+                });
+            }
+
+            // Build the mobile matrix on load (Section 1)
+            buildMobileMatrix();
+
+
+            // --- New Mobile-Friendly Sector-Timeline Matrix (Section 2) ---
+            const TIMELINES = ["Short-Term", "Medium-Term", "Long-Term"];
+
+            // 1. Sector-Timeline Modal Content
+            const SECTOR_DATA = {
+                "Health & WASH": {
+                    "Short-Term": {
+                        title: "Triage & Disease Prevention",
+                        assessment: "Health system in the west is decapitated. Black River Hospital destroyed. Savanna-la-Mar & Cornwall Regional damaged. High risk of waterborne disease.",
+                        response: "Deploy Type 2 EMT Field Hospital to Black River. Restore emergency power/water to damaged hospitals. Initiate mass distribution of hygiene kits & water purification tablets.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Black River Hospital destroyed – full rebuild required.</li>
+                                <li>Emergency water/sanitation access in shelters and west coast clinics.</li>
+                                <li>Mental health & disease prevention resources urgently needed.</li>
+                            </ul>
+                        `,
+                        parishes: ["St. Elizabeth", "Westmoreland", "Manchester", "Trelawny"],
+                        partners: "PAHO, MOHW",
+                        funding: "IDB ($400M CCF)"
+                    },
+                    "Medium-Term": {
+                        title: 'Flagship: "Black River 2.0"',
+                        assessment: "Total destruction of Black River Hospital provides a 'clean slate' opportunity for a resilient replacement.",
+                        response: "Initiate 'Black River Hospital 2.0' project to design and construct a new, Category-5 resilient, energy-independent 'smart' hospital. Concurrently, repair and harden Savanna-la-Mar and Cornwall Regional.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Full rebuild of Black River Hospital.</li>
+                                <li>Need for hurricane-strapped designs and registered builders.</li>
+                            </ul>
+                        `,
+                        parishes: ["St. Elizabeth", "Westmoreland", "St. James"],
+                        partners: "Poland, Canada",
+                        funding: "Afreximbank (Proposed), World Bank"
+                    },
+                    "Long-Term": {
+                        title: "Resilient National Network",
+                        assessment: "Systemic failure of hospital generator-dependency and municipal water supplies during the storm.",
+                        response: "Mandate and fund the retrofitting of all Type A/B hospitals with Category-5 resilient solar + battery storage microgrids. Ensure all critical hospitals have redundant, independent potable water supplies per the National Water Sector Policy.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Containerized solar/diesel hybrid power systems for all critical sites.</li>
+                                <li>Implementation of National Water Sector Policy for hospitals.</li>
+                            </ul>
+                        `,
+                        parishes: ["All"],
+                        partners: "RMI, MOHW",
+                        funding: "World Bank, IDB"
+                    }
+                },
+                "Energy & Grid": {
+                    "Short-Term": {
+                        title: "Emergency Power & Assessment",
+                        assessment: "Catastrophic, systemic collapse of the JPS grid. 70%+ of customers without power. High-voltage transmission 'backbone' requires a full rebuild.",
+                        response: "Strategic procurement of generators for critical sites (hospitals, water pumps, ODPEM). Fund JDF helicopter aerial damage assessment of the transmission backbone.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Western grid collapsed – JPS requires rebuild of backbone transmission.</li>
+                                <li>Short-term: household generators, critical site power backup.</li>
+                            </ul>
+                        `,
+                        parishes: ["All Western Parishes"],
+                        partners: "JPS, JDF",
+                        funding: "IDB ($400M CCF)"
+                    },
+                    "Medium-Term": {
+                        title: 'Flagship: "JPS Western Rebuild"',
+                        assessment: "JPS leadership confirms a full 'rebuild' is required, not a repair. This is the single largest infrastructure project of the recovery.",
+                        response: "Architect a multi-hundred-million-dollar procurement contract for a new, hardened backbone: high-voltage lines, composite/steel-reinforced poles, transformers, and smart grid technology.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>JPS requires rebuild of backbone transmission.</li>
+                                <li>Mid-term: containerized solar/diesel hybrid power systems.</li>
+                            </ul>
+                        `,
+                        parishes: ["St. Elizabeth", "Westmoreland", "Manchester"],
+                        partners: "Poland",
+                        funding: "Afreximbank (Proposed), World Bank, IDB"
+                    },
+                    "Long-Term": {
+                        title: "Resilient Microgrid Pivot",
+                        assessment: "Rebuilding the 1980s-era centralized grid is a strategic failure. The crisis provides political will to accelerate the 2030 National Energy Policy.",
+                        response: "Mandate and fund a national strategy of grid segmentation and decentralized microgrids. Critical infrastructure (hospitals, airports, ports) must be 'islandable' with CAT-5 resilient solar-PV + battery storage.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Deploy hurricane-resistant greenhouses (medium-term).</li>
+                                <li>Mandate new building codes for resilient energy systems.</li>
+                            </ul>
+                        `,
+                        parishes: ["All"],
+                        partners: "RMI, JPS",
+                        funding: "World Bank, IDB"
+                    }
+                },
+                "Housing & Shelter": {
+                    "Short-Term": {
+                        title: "Immediate Shelter (Waiver)",
+                        assessment: "Massive displacement crisis with 30,000+ in shelters. Catastrophic failure of informal construction lacking hurricane straps and code adherence.",
+                        response: "Coordinated procurement and mass distribution of immediate shelter materials as specified on the 30-day Customs Waiver (tarps, ply board, zinc, tools). Establish a structured logistics pipeline for diaspora donations.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>30,000+ displaced – tarps, roofing sheets, temporary shelters needed.</li>
+                            </ul>
+                        `,
+                        parishes: ["Westmoreland", "St. Elizabeth"],
+                        partners: "Diaspora/JCA, Canada (BBOT)",
+                        funding: "IDB ($400M CCF)"
+                    },
+                    "Medium-Term": {
+                        title: 'Flagship: "Resilient Construction Corps"',
+                        assessment: "The root cause of failure is the untrained informal building sector. The 2017 Building Act provides the legal framework to fix this.",
+                        response: "Use this disaster to fully fund and implement the 2017 Building Act. Launch a massive, island-wide vocational training and certification program to train, register, and license informal builders, focusing on roof-to-wall connections.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Rebuild with hurricane-strapped designs and registered builders.</li>
+                            </ul>
+                        `,
+                        parishes: ["All"],
+                        partners: "Canada, NHT, HEART Trust",
+                        funding: "CCRIF Payout, World Bank"
+                    },
+                    "Long-Term": {
+                        title: "Policy & Managed Retreat",
+                        assessment: "The cycle of build-destroy-rebuild in coastal areas is no longer viable. Communities like White House are indefensible.",
+                        response: "With a newly licensed 'Resilient Construction Corps,' begin full enforcement of the 2017 National Building Codes. Initiate critical policy conversation on managed coastal retreat, paired with land-tenure formalization.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Need for clear policy on rebuilding in high-risk coastal zones.</li>
+                            </ul>
+                        `,
+                        parishes: ["Westmoreland", "St. Elizabeth"],
+                        partners: "NHT, NEPA",
+                        funding: "World Bank"
+                    }
+                },
+                "Agriculture & Livelihoods": {
+                    "Short-Term": {
+                        title: "Emergency Inputs & Food",
+                        assessment: "Existential crisis. The 'breadbasket' parishes are 'decimated,' guaranteeing a national food security crisis and inflation. Fishing fleets at White House are destroyed.",
+                        response: "Support WFP emergency food distribution. Execute emergency distribution of agricultural inputs (fast-growing seeds, livestock feed) to save remaining breeding stock. Provide generators for fishers' ice-making and cold storage.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>“Breadbasket” parishes lost all crops – fast-distribution of seeds and feed needed.</li>
+                                <li>Generators for cold storage for fishers and farm co-ops.</li>
+                            </ul>
+                        `,
+                        parishes: ["St. Elizabeth", "Manchester", "Clarendon", "Trelawny"],
+                        partners: "RADA, WFP",
+                        funding: "IDB ($400M CCF)"
+                    },
+                    "Medium-Term": {
+                        title: "Resilient Agri-Tech",
+                        assessment: "The open-field farming model is now proven to be unsustainable in the new climate reality.",
+                        response: "Mass procurement and deployment of Protected Agriculture Systems. Distribute and build hurricane-resilient greenhouses to protect high-value crops, making this the new national standard.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Deploy hurricane-resistant greenhouses (medium-term).</li>
+                            </ul>
+                        `,
+                        parishes: ["St. Elizabeth", "Manchester", "Clarendon", "Trelawny"],
+                        partners: "Poland (Agri-tech), RADA",
+                        funding: "CCRIF Payout, Afreximbank (Trade Finance)"
+                    },
+                    "Long-Term": {
+                        title: "National Food Security",
+                        assessment: "Need for a permanent, structural shift in Jamaican agriculture from vulnerable open-field farming to a resilient, high-tech model.",
+                        response: "Attract DFI and private sector investment to build a resilient national cold chain infrastructure. Diversify coastal livelihoods into sustainable aquaculture and eco-tourism.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Long-term investment in cold storage and processing facilities.</li>
+                            </ul>
+                        `,
+                        parishes: ["All"],
+                        partners: "Private Sector",
+                        funding: "Afreximbank, World Bank"
+                    }
+                },
+                "ICT/Cybersecurity": {
+                    "Short-Term": {
+                        title: "Restore Connectivity",
+                        assessment: "Critical failure of centralized communications. Connectivity dropped to 30% of normal. ODPEM response was hampered. Population spontaneously adopted 'Bitchat' mesh app.",
+                        response: "Deploy satellite communication links (Starlink, V-SAT) to all critical response nodes (ODPEM, hospitals). Procure and distribute dedicated mesh-networking devices to first responders, supporting the proven demand.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Connectivity dropped to 30% of normal – urgent telecom restoration ongoing.</li>
+                                <li>Deploy satellite and mesh backup networks to maintain disaster comms.</li>
+                            </ul>
+                        `,
+                        parishes: ["All Western Parishes"],
+                        partners: "ODPEM, Digicel, Flow, Starlink",
+                        funding: "IDB ($400M CCF)"
+                    },
+                    "Medium-Term": {
+                        title: "Harden the Backbone",
+                        assessment: "Need for a dual-track approach: hardening the centralized (macro) network and scaling the decentralized (micro) network.",
+                        response: "Rebuild and repair cell towers with new 'hardening' standards. Establish permanent, solar-powered mesh-network nodes in community centers, police stations, and clinics to create a permanent public safety 'internet'.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Harden physical cell towers and fiber optic backbones.</li>
+                                <li>Establish permanent, solar-powered community backup networks.</li>
+                            </ul>
+                        `,
+                        parishes: ["All Western Parishes"],
+                        partners: "Canada (Mississauga ICT Hub)",
+                        funding: "World Bank, IDB"
+                    },
+                    "Long-Term": {
+                        title: "Implement Nat'l Strategy",
+                        assessment: "The entire 'build back different' plan (smart grid, digital hospitals) creates a massive new digital attack surface. JaCIRT already fighting fake donation scams.",
+                        response: "Use the disaster to fully fund and implement the 2015 National Cybersecurity Strategy. Activate the $400M IDB project (JA-L1093) to build out the National CIRT, mandated to protect all new critical infrastructure.",
+                        needs: `
+                            <h5 class="font-bold text-gray-800 mt-4 mb-2">Key Sectoral Needs & Priorities</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>JaCIRT coordinating takedown of fake donation scams – cyber hygiene campaign needed.</li>
+                                <li>Massive new digital attack surface from 'smart' rebuild must be protected.</li>
+                            </ul>
+                        `,
+                        parishes: ["All"],
+                        partners: "JaCIRT, IDB, Canada, Poland",
+                        funding: "IDB (Cyber Project JA-L1093)"
+                    }
+                }
+            };
+
+            function getInsightTags(sector, timeline) {
+                const data = SECTOR_DATA[sector]?.[timeline];
+                if (!data) return '';
+                
+                let tagsHtml = '<div>';
+                
+                if (data.partners) {
+                    data.partners.split(', ').slice(0, 1).forEach(p => { // Show max 1 partner tag
+                        if (p.includes('Poland') || p.includes('Canada') || p.includes('Diaspora') || p.includes('JPS') || p.includes('PAHO') || p.includes('RMI') || p.includes('NHT') || p.includes('RADA') || p.includes('ODPEM') || p.includes('JaCIRT')) {
+                            tagsHtml += `<span class="insight-tag insight-tag-partner">${p.split('/')[0]}</span>`;
+                        }
+                    });
+                }
+                if (data.funding) {
+                     data.funding.split(', ').slice(0, 1).forEach(f => { // Show max 1 funder tag
+                        if (f.includes('Afrexim') || f.includes('CCRIF') || f.includes('World Bank') || f.includes('IDB')) {
+                             tagsHtml += `<span class="insight-tag insight-tag-funder">${f.split(' ')[0]}</span>`;
+                        }
+                    });
+                }
+                if (data.parishes && data.parishes.length > 0 && data.parishes[0] !== 'All') {
+                     tagsHtml += `<span class="insight-tag insight-tag-parish">${data.parishes[0]}</span>`;
+                }
+
+                tagsHtml += '</div>';
+                return tagsHtml;
+            }
+
+            function buildMobileSectorTimeline() {
+                const sectorContainer = document.getElementById('mobile-sector-timeline-sector');
+                const timelineContainer = document.getElementById('mobile-sector-timeline-timeline');
+
+                if (!sectorContainer || !timelineContainer) return;
+
+                // 1. Build View by Sector
+                let sectorHtml = '';
+                SECTORS.forEach(sector => {
+                    sectorHtml += `<div class="border border-gray-200 rounded-lg">
+                        <button class="w-full p-4 text-left font-semibold flex justify-between items-center mobile-matrix-trigger">
+                            <span class="flex items-center">${SECTOR_ICONS[sector] || ''} ${sector}</span>
+                            ${ACCORDION_ICON_SVG}
+                        </button>
+                        <div class="px-4 pb-4 border-t border-gray-200 mobile-matrix-content space-y-3">`;
+                    
+                    TIMELINES.forEach(timeline => {
+                        const data = SECTOR_DATA[sector]?.[timeline];
+                        if (data) {
+                            sectorHtml += `<div class="matrix-cell cursor-pointer p-3 rounded-md hover:bg-gray-100 border border-gray-200" data-sector="${sector}" data-timeline="${timeline}">
+                                <span class="font-semibold">${timeline}</span><br>
+                                <span class="text-sm text-gray-500">${data.title}</span>
+                                ${getInsightTags(sector, timeline)}
+                            </div>`;
+                        }
+                    });
+                    
+                    sectorHtml += `</div></div>`;
+                });
+                sectorContainer.innerHTML = sectorHtml;
+
+                // 2. Build View by Timeline
+                let timelineHtml = '';
+                TIMELINES.forEach(timeline => {
+                    timelineHtml += `<div class="border border-gray-200 rounded-lg">
+                        <button class="w-full p-4 text-left font-semibold flex justify-between items-center mobile-matrix-trigger">
+                            <span>${timeline}</span>
+                            ${ACCORDION_ICON_SVG}
+                        </button>
+                        <div class="px-4 pb-4 border-t border-gray-200 mobile-matrix-content space-y-3">`;
+
+                    SECTORS.forEach(sector => {
+                         const data = SECTOR_DATA[sector]?.[timeline];
+                         if (data) {
+                            timelineHtml += `<div class="matrix-cell cursor-pointer p-3 rounded-md hover:bg-gray-100 border border-gray-200" data-sector="${sector}" data-timeline="${timeline}">
+                                <span class="font-semibold flex items-center">${SECTOR_ICONS[sector] || ''} ${sector}</span>
+                                <span class="text-sm text-gray-500">${data.title}</span>
+                                ${getInsightTags(sector, timeline)}
+                            </div>`;
+                         }
+                    });
+
+                    timelineHtml += `</div></div>`;
+                });
+                timelineContainer.innerHTML = timelineHtml;
+
+                // Add event listeners for new accordion triggers (Section 2)
+                addAccordionListeners('#section-2 .block.md\\:hidden');
+
+                // Add event listeners for new matrix cells (Section 2 mobile)
+                addMatrixCellListeners();
+            }
+
+            // Toggle logic for mobile matrix (Section 2)
+            const toggleSectorTimelineBtn = document.getElementById('sector-timeline-toggle-sector');
+            const toggleTimelineBtn = document.getElementById('sector-timeline-toggle-timeline');
+            const sectorTimelineView = document.getElementById('mobile-sector-timeline-sector');
+            const timelineView = document.getElementById('mobile-sector-timeline-timeline');
+
+            if (toggleSectorTimelineBtn && toggleTimelineBtn && sectorTimelineView && timelineView) {
+                toggleSectorTimelineBtn.addEventListener('click', () => {
+                    sectorTimelineView.classList.remove('hidden');
+                    timelineView.classList.add('hidden');
+                    toggleSectorTimelineBtn.classList.add('active');
+                    toggleTimelineBtn.classList.remove('active');
+                });
+                
+                toggleTimelineBtn.addEventListener('click', () => {
+                    sectorTimelineView.classList.add('hidden');
+                    timelineView.classList.remove('hidden');
+                    toggleSectorTimelineBtn.classList.remove('active');
+                    toggleTimelineBtn.classList.add('active');
+                });
+            }
+
+            // Build the mobile sector-timeline matrix on load (Section 2)
+            buildMobileSectorTimeline();
+            
+            function generateModalBody(data) {
+                if (!data) return "<p>No details available for this selection.</p>";
+                
+                let html = `<div class="space-y-4">`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Damage Assessment</p><p>${data.assessment}</p></div>`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Strategic Response</p><p>${data.response}</p></div>`;
+                
+                if (data.needs) {
+                    html += data.needs;
+                }
+
+                html += `<div class="flex flex-wrap gap-4 pt-4 border-t border-gray-200">`;
+                if (data.parishes) {
+                    html += `<div><p class="text-sm font-semibold text-gray-500 uppercase mb-2">Affected Parishes</p><div class="flex flex-wrap gap-2">${data.parishes.map(p => `<span class="status-chip status-tbd">${p}</span>`).join('')}</div></div>`;
+                }
+                if (data.partners) {
+                    html += `<div><p class="text-sm font-semibold text-gray-500 uppercase mb-2">Key Partners</p><div class="flex flex-wrap gap-2">${data.partners.split(', ').map(p => `<span class="status-chip insight-tag-partner">${p}</span>`).join('')}</div></div>`;
+                }
+                if (data.funding) {
+                    html += `<div><p class="text-sm font-semibold text-gray-500 uppercase mb-2">Funding Sources</p><div class="flex flex-wrap gap-2">${data.funding.split(', ').map(f => `<span class="status-chip insight-tag-funder">${f}</span>`).join('')}</div></div>`;
+                }
+                html += `</div></div>`;
+                return html;
+            }
+
+
+            // 2. Action-Track Modal Content
+            const ACTION_TRACK_DATA = {
+                "Health & WASH": {
+                    "Short-Term": {
+                        objective: "Deploy EMT Field Hospital",
+                        status: "Establish Type 2 EMT in Black River. Restore power/water to other damaged hospitals.",
+                        recommendation: "Strategic Play: Immediately draw from IDB $400M CCF to fund EMT deployment and PAHO-led WASH operations. Prioritize emergency power (generators) for Sav-la-Mar and Cornwall Regional."
+                    },
+                    "Medium-Term": {
+                        objective: 'Flagship: "Black River 2.0"',
+                        status: "Black River Hospital is completely destroyed, providing a 'clean slate' opportunity to bypass incremental upgrades and build a state-of-the-art, resilient facility.",
+                        recommendation: "Strategic Play: Issue RFPs to Polish and/or Canadian (digital/health-tech) partners. Engage Afreximbank (or other DFIs) to explore a project finance facility to underwrite the build."
+                    },
+                    "Long-Term": {
+                        objective: "Mandate Resilient National Network",
+                        status: "The crisis proved that generator-dependency is a critical failure point. All major hospitals lost power or are running on failing backups. Municipal water was also lost.",
+                        recommendation: "Strategic Play: Use this event to create new national policy. Mandate all Type A/B hospitals be retrofitted with CAT-5 resilient solar + battery storage microgrids (based on RMI model) and independent water systems (per Nat'l Water Policy)."
+                    }
+                },
+                "Energy & Grid": {
+                    "Short-Term": {
+                        objective: "Emergency Power & Assessment",
+                        status: "The JPS 'backbone' transmission grid in the west has collapsed. Damage is systemic, not superficial. Critical sites have no power.",
+                        recommendation: "Strategic Play: Fund JDF aerial assessment of the transmission backbone immediately (using IDB CCF). Procure containerized solar and diesel generators for *all* critical sites (hospitals, water pumps, ODPEM) as a top priority."
+                    },
+                    "Medium-Term": {
+                        objective: 'Flagship: "JPS Western Rebuild"',
+                        status: "JPS has confirmed a full 'rebuild' of the western grid is required. This is the single largest and most critical infrastructure project of the recovery.",
+                        recommendation: "Strategic Play: Broker C-suite-level talks between JPS and Polish industrial champions (TAURON, Hitachi, GE). Propose a multi-hundred-million-dollar procurement contract for a new, hardened smart grid. Engage DFIs (Afreximbank, World Bank, etc.) to explore financing."
+                    },
+                    "Long-Term": {
+                        objective: "Pivot to Resilient Microgrids",
+                        status: "Rebuilding the old, centralized grid 'like-for-like' is a strategic failure. The 2030 National Energy Policy already calls for decentralization and 50% renewables.",
+                        recommendation: "Strategic Play: Use the 'JPS Western Rebuild' as the vehicle to implement the 2030 policy *now*. Mandate grid segmentation and 'islandable' microgrids (solar+storage) for all critical infrastructure clusters (hospitals, ports, airports)."
+                    }
+                },
+                "Housing & Shelter": {
+                    "Short-Term": {
+                        objective: "Mass Shelter Distribution",
+                        status: "Over 30,000 displaced, primarily due to catastrophic failure of informal housing (roofs). A 30-day Customs Waiver for building materials is active.",
+                        recommendation: "Strategic Play: Federate all diaspora support via the JCA. Task them to fill containers *only* with items on the waiver list (tarps, tools, zinc, generators). Engage BBOT (Brampton) to act as a procurement aggregator for these bulk materials."
+                    },
+                    "Medium-Term": {
+                        objective: 'Flagship: "Resilient Construction Corps"',
+                        status: "The root cause of the housing crisis is the untrained informal building sector. The 2017 Building Act, which provides a legal framework to train and license this workforce, is unfunded.",
+                        recommendation: "Strategic Play: Earmark the liquid CCRIF/CAT Bond payout to fully fund and implement the 2017 Building Act. Launch a national vocational program (with HEART Trust) to train and certify thousands of builders in resilient techniques (e.g., hurricane straps)."
+                    },
+                    "Long-Term": {
+                        objective: "Enforce Code & Manage Retreat",
+                        status: "Communities in high-risk coastal zones (e.g., White House) were destroyed. They are no longer viable to rebuild 'as-is'.",
+                        recommendation: "Strategic Play: With a newly licensed workforce, the GOJ can begin full enforcement of the 2017 Building Code. This *must* be paired with a difficult but necessary policy on managed coastal retreat and land-tenure formalization to create new, resilient inland settlements."
+                    }
+                },
+                "Agriculture & Livelihoods": {
+                    "Short-Term": {
+                        objective: "Emergency Inputs & Food",
+                        status: "The 'breadbasket' parishes are 'decimated,' creating a national food security crisis. Fishers in Westmoreland have lost their cold chain (no power) and equipment.",
+                        recommendation: "Strategic Play: Support WFP for mass food distribution. Execute emergency distribution of seeds (fast-growing cash crops) and feed (to save breeding stock). Prioritize generators for fishers' ice-making and cold storage co-ops."
+                    },
+                    "Medium-Term": {
+                        objective: "Deploy Resilient Agri-Tech",
+                        status: "The open-field, rain-fed farming model in the 'breadbasket' parishes has been proven completely unsustainable. This was already seen after Hurricane Beryl.",
+                        recommendation: "Strategic Play: Use CCRIF/CAT Bond funds to finance the mass procurement and deployment of protected agriculture systems (hurricane-resilient greenhouses, irrigation). This must become the new national standard for high-value crops. Engage Polish agri-tech firms as a procurement channel."
+                    },
+                    "Long-Term": {
+                        objective: "Build National Food Security",
+                        status: "Jamaica lacks a resilient national cold chain, leading to massive post-harvest loss and vulnerability to supply shocks.",
+                        recommendation: "Strategic Play: Attract DFI/private sector investment (via Afreximbank trade finance, World Bank) to build a national network of hardened, energy-independent cold storage and logistics. This supports the shift to a high-tech, protected agriculture sector."
+                    }
+                },
+                "ICT/Cybersecurity": {
+                    "Short-Term": {
+                        objective: "Restore Basic Connectivity",
+                        status: "Centralized communications failed. Connectivity dropped to 30%. ODPEM and first responders were 'blind'. The population proved the concept of mesh-networking (via Bitchat) as a viable backup.",
+                        recommendation: "Strategic Play: Support the proven demand. Deploy satellite comms (Starlink) to *all* critical nodes (ODPEM, hospitals, ports) and procure/distribute dedicated, low-power mesh-network devices to all first responders and community leaders."
+                    },
+                    "Medium-Term": {
+                        objective: "Harden the Comms Backbone",
+                        status: "Cell towers and fiber lines are down. The 'micro' mesh network needs to be made permanent.",
+                        recommendation: "Strategic Play: Rebuild cell towers to new 'hardening' standards. Concurrently, build permanent, solar-powered community mesh nodes (in clinics, police stations, churches) to create a resilient public safety 'internet' that works when the macro grid is down. Engage Mississauga (MBOT) tech hub for pro-Bono advice."
+                    },
+                    "Long-Term": {
+                        objective: "Implement Nat'l Cybersecurity Strategy",
+                        status: "The 'Build Back Different' plan (smart grid, digital hospitals, e-gov) creates a massive new digital attack surface. JaCIRT is already fighting fake donation websites.",
+                        recommendATION: "Strategic Play: This is non-negotiable. Use the disaster to fully fund and implement the 2015 National Cybersecurity Strategy. Immediately activate the $400M IDB project (JA-L1093) to build out the National CIRT. Mandate this new CIRT to protect all new critical infrastructure."
+                    }
+                }
+            };
+            
+            function generateActionModalBody(data) {
+                if (!data) return "<p>No details available for this selection.</p>";
+                
+                let html = `<div class="space-y-4">`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Objective</p><p class="text-lg font-semibold text-gray-800">${data.objective}</p></div>`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Current Situation</p><p>${data.status}</p></div>`;
+                
+                // Fix for potential typo in data object
+                const recommendation = data.recommendation || data.recommendATION;
+                if (recommendation) {
+                    html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Strategic Recommendation (for Leadership)</p><p class="font-medium text-blue-700">${recommendation}</p></div>`;
+                }
+                html += `</div>`;
+                return html;
+            }
+
+            // 3. Partner Alignment Map Modal Content
+            const PARTNER_DATA = {
+                "poland-industrial": {
+                    title: "Polish Industrial Champions",
+                    strategicAsk: "Supply hardware & expertise for \"JPS Western Rebuild\" (transformers, substations, smart grid tech).",
+                    targets: "TAURON, Hitachi Energy (Lodz), GE Vernova/Polimex Mostostal.",
+                    narrative: "This is a strategic industrial partnership, not aid. It aligns with the GOJ's $800M+ in liquid capital, positioning them as a buyer. The 'ask' is for Polish heavy industry to supply the hardware for the new, hardened grid. This provides Poland with a major, de-risked industrial contract and a gateway to the CARICOM market."
+                },
+                "poland-medical": {
+                    title: "Polish Medical Tech",
+                    strategicAsk: "Design, build, & equip the \"Black River Hospital 2.0\" as a state-of-the-art modular facility.",
+                    targets: "Famed Żywiec, Egerton, INMED, ALVO Medical.",
+                    narrative: "The total destruction of Black River Hospital presents a 'clean slate' opportunity. This is a high-visibility, bankable flagship project. The 'ask' is for Polish firms to bid on a turnkey contract to build a new, CAT-5 resilient 'smart' hospital, showcasing their world-class medical and construction technology."
+                },
+                "poland-agri": {
+                    title: "Polish Agri-Tech",
+                    strategicAsk: "Procurement channel for mass deployment of hurricane-resilient greenhouses and irrigation systems.",
+                    targets: "Greenhouse manufacturers & food processing firms.",
+                    narrative: "The crisis has proven the open-field farming model in the 'breadbasket' parishes is no longer viable. The strategic pivot is to protected, resilient agriculture. The 'ask' is to establish a procurement channel with Polish agri-tech firms to supply these systems at scale, funded by CCRIF/World Bank payouts."
+                },
+                "canada-bbot": {
+                    title: "Brampton Board of Trade (BBOT)",
+                    strategicAsk: "Activate members to source and aggregate bulk building materials (ply board, zinc) for housing rebuild.",
+                    targets: "BBOT leadership, members in construction and logistics.",
+                    narrative: "This aligns with Brampton's new 'International Markets and Export MSC'. The 'ask' is for BBOT to act as a procurement aggregator, leveraging its members to source and either donate or sell (at cost) the specific building materials on the 30-day Customs Waiver list to support the 'Housing & Shelter' LOE."
+                },
+                "canada-mbot": {
+                    title: "Mississauga Board of Trade (MBOT)",
+                    strategicAsk: "Form pro-bono advisory councils for \"Black River 2.0\" digital systems & Nat'l Cybersecurity Strategy.",
+                    targets: "MBOT leadership, members in ICT, Cybersecurity, and Life Sciences.",
+                    narrative: "This leverages Mississauga's unique strength as a major tech and life sciences hub. The 'ask' is not for money, but for expertise. We are requesting two pro-bono technical advisory councils to support the MOHW on the digital backbone for the new hospital and to advise the GOJ on the cybersecurity strategy for the new 'smart' infrastructure."
+                },
+                "canada-biz": {
+                    title: "Brampton/Mississauga Businesses",
+                    strategicAsk: "Provide logistics (container shipping) & in-kind goods (tools, generators) per the Customs Waiver list.",
+                    targets: "Logistics companies, hardware suppliers, manufacturers.",
+                    narrative: "This is a direct, tactical play to support the JCA-led diaspora effort. The 'ask' is for businesses to donate logistics services (container space, shipping) and in-kind goods (generators, tools, tarps) that are explicitly on the Customs Waiver, ensuring all donations are practical and tax-free on arrival."
+                },
+                "dfi-afrexim": {
+                    title: "Afreximbank",
+                    strategicAsk: "Strategic Play: Engage to create a \"Resilient Infrastructure Facility\" to *explore* financing for large-scale procurement (e.g., JPS Rebuild).",
+                    targets: "Okechukwu Ihejirika, Acting COO, Caribbean Office.",
+                    narrative: "This is the central, innovative financial play. Jamaica is a new Afreximbank member (July 2025) with access to a $1.5B CARICOM facility. The 'ask' is for Afreximbank to use this facility to underwrite the large-scale procurement contracts (e.g., from Poland). This gives Jamaica a funded rebuild, and gives Afreximbank a high-visibility, transformative flagship project to announce its arrival in the region."
+                },
+                "dfi-idb": {
+                    title: "Inter-American Development Bank (IDB)",
+                    strategicAsk: "Draw down CCF for short-term needs (EMT, WASH). Fully activate cyber project to fund National CIRT.",
+                    targets: "GOJ Ministry of Finance, IDB Country Office.",
+                    narrative: "This is the primary 'fast cash' mechanism. The 'ask' is twofold: 1) Immediately draw down the $400M ContingENT Credit Facility (CCF) to pay for the immediate short-term response (EMT deployment, generators, shelter materials). 2) Immediately activate the $400M 'Strengthening Cybersecurity in Jamaica' project (JA-L1093) to fund the National CIRT, protecting all new smart infrastructure."
+                },
+                "dfi-worldbank": {
+                    title: "World Bank / CCRIF",
+                    strategicAsk: "Earmark this liquid sovereign cash to fund \"soft\" infrastructure: the \"Nat'l Resilient Construction Corps\" & Agri-Tech deployment.",
+                    targets: "GOJ Ministry of Finance.",
+                    narrative: "The $70.8M CCRIF payout and 'likely' $150M CAT Bond payout provide over $220M in immediate, liquid, sovereign cash. This money is un-earmarked. The 'ask' is to strategically deploy this cash to fund the 'soft' but critical medium-term projects that other lenders might overlook: the national builder training program ('Resilient Construction Corps') and the mass deployment of greenhouses ('Resilient Agri-Tech')."
+                },
+                "diaspora-jca": {
+                    title: "Jamaican Canadian Assc. (JCA)",
+                    strategicAsk: "Federate all diaspora fundraising. Fill container ships *only* with items on the 30-day Customs Waiver list (tarps, tools, generators).",
+                    targets: "Dr. Sylvanus Thompson, Global Jamaica Diaspora Council Member.",
+                    narrative: "To prevent logistical chaos and fraud, all diaspora efforts must be federated. The 'ask' is for the JCA, a trusted institution, to act as the single Coordinating Body for Canadian diaspora relief. Their mission is clear: focus *only* on the specific, tax-free items on the Customs Waiver. This maximizes impact and avoids sending unusable goods."
+                },
+                "diaspora-usuk": {
+                    title: "Diaspora (US & UK)",
+                    strategicAsk: "Channel all funds through official `supportjamaica.gov.jm` portal to avoid fraud. Coordinate in-kind donations with JCA/Consulates.",
+                    targets: "Diaspora organizations, community leaders, consulates.",
+                    narrative: "The primary threat is fraudulent donation websites (which JaCIRT is already fighting). The 'ask' is for all US/UK diaspora leaders to *aggressively* push all monetary donations *only* to the official GOJ 'supportjamaica.gov.jm' portal. In-kind donations should be coordinated with consulates to align with the Customs Waiver list."
+                },
+                "multi-paho": {
+                    title: "PAHO / WHO",
+                    strategicAsk: "Lead WASH assessment. Support deployment of Type 2 EMT. Provide technical specs for hospital repair & disease prevention.",
+                    targets: "PAHO Jamaica Country Office.",
+                    narrative: "PAHO is the lead technical partner for the Health LOE. The 'ask' is for them to: 1) Lead the immediate Water, Sanitation, and Hygiene (WASH) assessment to prevent a secondary disease outbreak. 2) Provide the technical support and authorization for the Type 2 Emergency Medical Team (EMT). 3) Provide the engineering/medical specs for repairing damaged hospitals (Sav, Cornwall)."
+                },
+                "multi-wfp": {
+                    title: "World Food Programme (WFP)",
+                    strategicAsk: "Manage logistics for emergency food distribution (e.g., 6,000+ food kits) to marooned communities.",
+                    targets: "WFP Caribbean Office (Barbados).",
+                    narrative: "The 'breadbasket' parishes are destroyed, creating an immediate food security crisis. WFP is already airlifting 6,000+ emergency food kits. The 'ask' is for them to take the lead on the complex logistics of food distribution to cut-off and marooned communities in the western parishes, coordinating with the JDF for access."
+                },
+                "multi-undp": {
+                    title: "UNDP / ODPEM",
+                    strategicAsk: "ODPEM to act as lead coordinating agency. UNDP to support Post-Didsaster Needs Assessment (PDNA).",
+                    targets: "ODPEM (National Emergency Operations Centre), UNDP Jamaica.",
+                    narrative: "ODPEM is the lead coordinating agency for the entire national response, as per GOJ protocol. The 'ask' for international partners is to recognize and route all support through this central hub. The 'ask' for UNDP is to co-lead the formal Post-Disaster Needs Assessment (PDNA) with the World Bank, which will provide the official, long-term damage bill to guide DFI funding."
+                }
+            };
+
+            function generatePartnerModalBody(data) {
+                if (!data) return "<p>No details available for this selection.</p>";
+                
+                let html = `<div class="space-y-4">`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Strategic Ask</p><p class="text-lg font-semibold text-blue-700">${data.strategicAsk}</p></div>`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Key Targets</p><p>${data.targets}</p></div>`;
+                html += `<div><p class="text-sm font-semibold text-gray-500 uppercase">Strategic Narrative & Play</p><p>${data.narrative}</p></div>`;
+                html += `</div>`;
+                return html;
+            }
+
+            // 4. Situation Snapshot Impact Card Modal Content (NEW)
+            const IMPACT_CARD_DATA = {
+                "winds": {
+                    title: "Impact: 185 mph Max Winds",
+                    body: `<div class="space-y-4">
+                                <p class="text-lg font-semibold text-gray-800">Hurricane Melissa made landfall as a Category 5 storm, the strongest in Jamaica's modern history.</p>
+                                <p>This extreme intensity was characterized by 185 mph (298 kph) winds and a slow forward pace, resulting in prolonged, multi-day exposure to destructive force.</p>
+                                <p>The result was the catastrophic failure of non-resilient infrastructure, particularly informal housing (roofs) and the national power grid, which was not built to withstand this level of sustained force.</p>
+                           </div>`
+                },
+                "displaced": {
+                    title: "Impact: 30,000+ Displaced",
+                    body: `<div class="space-y-4">
+                                <p class="text-lg font-semibold text-gray-800">A massive displacement crisis has been triggered, primarily in the western parishes.</p>
+                                <p>The root cause is the catastrophic failure of informal housing, which dominates construction in parishes like Westmoreland. These structures, built without adherence to code, lack the fundamental resilience (especially roof-to-wall connections) to withstand Category 5 winds.</p>
+                                <p>This necessitates both an immediate, short-term shelter response (tarps, zinc) and a medium-term flagship project, the "National Resilient Construction Corps," to train and license informal builders.</p>
+                           </div>`
+                },
+                "hospitals": {
+                    title: "Impact: 4 Major Hospitals Damaged",
+                    body: `<div class="space-y-4">
+                                <p class="text-lg font-semibold text-red-700">The health system in the west has been "decapitated."</p>
+                                <p>The <span class="font-bold">Black River Hospital</span> in St. Elizabeth was completely destroyed. The <span class="font-bold">Savanna-la-Mar Hospital</span> (Westmoreland) and <span class="font-bold">Cornwall Regional Hospital</span> (St. James) sustained severe roof and water damage. The <span class="font-bold">Falmouth Hospital</span> (Trelawny) was also damaged.</p>
+                                <p>This has eliminated critical care capacity in the "ground-zero" corridor, forcing the immediate deployment of a Type 2 Emergency Medical Team (EMT) and making the "Black River Hospital 2.0" rebuild the top health priority.</p>
+                           </div>`
+                },
+                "agriculture": {
+                    title: "Impact: 'Breadbasket' Parishes Lost",
+                    body: `<div class="space-y-4">
+                                <p class="text-lg font-semibold text-green-700">This is a national food security crisis, not just a rural livelihood issue.</p>
+                                <p>The "breadbasket" parishes (St. Elizabeth, Manchester, Clarendon, Trelawny) are "decimated." Reports indicate a total loss of crops (yam, cassava, etc.) and livestock. The island's largest egg farm was also destroyed.</p>
+                                <p>This guarantees near-term food shortages and inflation. The strategic response must include emergency inputs (seeds, feed) and a medium-term pivot to resilient agri-tech (greenhouses) to secure the national food supply.</p>
+                           </div>`
+                }
+            };
+
+            // --- Click Event Listeners for Matrices ---
+
+            // 1. Sector-Timeline Matrix Listener
+            function addMatrixCellListeners() {
+                document.querySelectorAll('.matrix-cell').forEach(cell => {
+                    // Prevent double-listening
+                    if (cell.dataset.listenerAdded === 'true') return;
+                    cell.dataset.listenerAdded = 'true';
+                    
+                    cell.addEventListener('click', () => {
+                        const sector = cell.dataset.sector;
+                        const timeline = cell.dataset.timeline;
+                        
+                        if (SECTOR_DATA[sector] && SECTOR_DATA[sector][timeline]) {
+                            const data = SECTOR_DATA[sector][timeline];
+                            const title = `${sector} - ${timeline}`;
+                            const body = generateModalBody(data);
+                            openModal(title, body);
+                        } else {
+                            openModal("Error", "No data found for this entry.");
+                        }
+                    });
+                });
+            }
+            addMatrixCellListeners(); // Call on initial load for desktop cells
+
+            // 2. Action-Track Matrix Listener
+            document.querySelectorAll('.action-cell').forEach(cell => {
+                cell.addEventListener('click', () => {
+                    const track = cell.dataset.track;
+                    const timeline = cell.dataset.timeline;
+                    
+                    if (ACTION_TRACK_DATA[track] && ACTION_TRACK_DATA[track][timeline]) {
+                        const data = ACTION_TRACK_DATA[track][timeline];
+                        const title = `${track} - ${timeline}`;
+                        const body = generateActionModalBody(data);
+                        openModal(title, body);
+                    } else {
+                        // Handle potential key mismatch for 'Implement Nat'l Cybersecurity Strategy'
+                        if (track === "ICT/Cybersecurity" && timeline === "Long-Term") {
+                             const data = ACTION_TRACK_DATA["ICT/Cybersecurity"]["Long-Term"];
+                             const title = `${track} - ${timeline}`;
+                             const body = generateActionModalBody(data);
+                             openModal(title, body);
+                        } else {
+                            openModal("Error", `No data found for ${track} - ${timeline}.`);
+                        }
+                    }
+                });
+            });
+
+            // 3. Partner-Cell Matrix Listener
+            document.querySelectorAll('.partner-cell').forEach(cell => {
+                cell.addEventListener('click', () => {
+                    const partnerId = cell.dataset.partner;
+                    if (PARTNER_DATA[partnerId]) {
+                        const data = PARTNER_DATA[partnerId];
+                        const title = data.title;
+                        const body = generatePartnerModalBody(data);
+                        openModal(title, body);
+                    } else {
+                        openModal("Error", `No data found for partner ${partnerId}.`);
+                    }
+                });
+            });
+            
+            // 4. Impact-Card Listener (NEW)
+            document.querySelectorAll('.impact-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const impactId = card.dataset.impact;
+                    if (IMPACT_CARD_DATA[impactId]) {
+                        const data = IMPACT_CARD_DATA[impactId];
+                        openModal(data.title, data.body);
+                    } else {
+                        openModal("Error", `No data found for impact ${impactId}.`);
+                    }
+                });
+            });
+
+
+        });
+    </script>
+</body>
+</html>
